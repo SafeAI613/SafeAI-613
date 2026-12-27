@@ -71,8 +71,8 @@ jobs:
           context: .
           file: infra/docker/nginx/Dockerfile
           build-args: |
-            VITE_API_URL=/console/api
-            VITE_BASE_PATH=/console/
+            VITE_API_URL=/api
+            VITE_BASE_PATH=/
           push: true
           tags: |
             ${{ env.IMAGE_BASE }}/nginx:${{ steps.tag.outputs.value }}
@@ -96,30 +96,65 @@ jobs:
       - name: Deploy over AWS SSM Run Command
         env:
           INSTANCE_ID: ${{ secrets.EC2_INSTANCE_ID }}
-          IMAGE_REGISTRY: ${{ env.IMAGE_BASE }}
           IMAGE_TAG: ${{ needs.build-and-push.outputs.image_tag }}
         run: |
           set -euo pipefail
 
+          # Runs on the host as root (SSM). git runs as the checkout owner.
+          {
+            echo "export IMAGE_REGISTRY='$IMAGE_BASE'"
+            echo "export IMAGE_TAG='$IMAGE_TAG'"
+            echo "SHA='$GITHUB_SHA'"
+            cat <<'REMOTE'
+          set -eu
+          cd /opt/safeai/SafeAI-613
+          asowner() { sudo -u ubuntu git "$@"; }
+
+          # Preflight: stop before changing anything. See docs/DEPLOYMENT.md, section 12.
+          [ -f .env ] || { echo "missing /opt/safeai/SafeAI-613/.env"; exit 1; }
+          asowner diff --quiet HEAD || { echo "uncommitted changes on the host, back them up first"; exit 1; }
+          if docker ps --format '{{.Names}}' | grep -qx safe-ai-server-dev; then
+            echo "legacy container safe-ai-server-dev still holds port 3001"; exit 1
+          fi
+
+          asowner fetch origin main
+          asowner checkout main
+          asowner reset --hard "$SHA"
+
+          docker compose -f docker-compose.prod.yml pull
+          docker compose -f docker-compose.prod.yml up -d --remove-orphans
+          curl -fsS --retry 12 --retry-delay 5 --retry-all-errors http://127.0.0.1:3001/health
+
+          # The client is built in CI; copy the static files out of the image.
+          docker pull "$IMAGE_REGISTRY/nginx:$IMAGE_TAG"
+          cid=$(docker create "$IMAGE_REGISTRY/nginx:$IMAGE_TAG")
+          rm -rf /var/www/safeai.new
+          docker cp "$cid:/usr/share/nginx/html" /var/www/safeai.new
+          docker rm "$cid"
+          rm -rf /var/www/safeai.old
+          [ ! -d /var/www/safeai ] || mv /var/www/safeai /var/www/safeai.old
+          mv /var/www/safeai.new /var/www/safeai
+
+          # This host also runs other projects: remove only old SafeAI images.
+          docker images --format '{{.Repository}}:{{.Tag}}' \
+            | grep "^$IMAGE_REGISTRY/" | grep -v -e ":$IMAGE_TAG\$" -e ':latest$' \
+            | xargs -r docker rmi || true
+          REMOTE
+          } > deploy.sh
+
+          jq -Rs '{commands: split("\n")}' deploy.sh > params.json
+
           COMMAND_ID=$(aws ssm send-command \
             --instance-ids "$INSTANCE_ID" \
             --document-name "AWS-RunShellScript" \
-            --comment "Deploy ${{ github.repository }}@${{ github.sha }} (production)" \
-            --parameters "{\"commands\":[
-              \"set -e\",
-              \"cd /opt/safeai-613\",
-              \"export IMAGE_REGISTRY=$IMAGE_REGISTRY\",
-              \"export IMAGE_TAG=$IMAGE_TAG\",
-              \"docker image prune -af --filter until=24h\",
-              \"docker compose -f docker-compose.prod.yml pull\",
-              \"docker compose -f docker-compose.prod.yml up -d --remove-orphans\",
-              \"docker image prune -af\"
-            ]}" \
+            --comment "Deploy ${GITHUB_SHA::12} (production)" \
+            --parameters file://params.json \
             --query "Command.CommandId" --output text)
 
           echo "SSM command sent: $COMMAND_ID"
 
-          for i in $(seq 1 30); do
+          # up to 20 minutes: litellm alone may take 6 to become healthy
+          for i in $(seq 1 120); do
             sleep 10
             STATUS=$(aws ssm get-command-invocation \
               --command-id "$COMMAND_ID" --instance-id "$INSTANCE_ID" \
