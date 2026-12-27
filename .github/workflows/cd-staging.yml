@@ -81,6 +81,8 @@ jobs:
           username: ${{ secrets.STAGING_SSH_USER }}
           key: ${{ secrets.STAGING_SSH_KEY }}
           envs: IMAGE_REGISTRY,IMAGE_TAG
+          # the client build on the host takes ~3 min; the default 10m was nearly hit
+          command_timeout: 20m
           script: |
             set -e
             export IMAGE_REGISTRY=${{ env.IMAGE_BASE }}

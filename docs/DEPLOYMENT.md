@@ -207,3 +207,38 @@ server {
 - **שדרוג ניהול סודות**: מעבר מ-`.env` ל-AWS Secrets Manager/SSM Parameter Store.
 - **`cd-production.yml` מעולם לא הופעל בפועל** — צפויות כנראה תקלות דומות לסעיף 10 בהפעלה הראשונה שלו (טופולוגיית production שונה: `/console/`, `/opt/safeai/SafeAI-613`, LibreChat על אותה מכונה).
 - **תיקון היסטורי ל-`apps/server/package-lock.json`**: `npm ci` נכשל בעבר עם "lockfile out of sync" (חסרו `zod`/`gcp-metadata`) בגלל npm workspaces שהשפיעו על ה-hoisting; workspaces הוסרו והלוקפייל נבנה מחדש.
+
+## 12. מעבר ראשון של production (חד-פעמי)
+
+סעיף זה גובר על מה שכתוב בסעיפים 2, 4, 8 ו-11 לגבי production: המערכת מוגשת משורש `safeai613.com` (לא `/console/`), LibreChat אינו בשימוש, ה-client נבנה ב-CI, וה-checkout הוא `/opt/safeai/SafeAI-613`. LiteLLM מחובר ל-Neon.
+
+לפני המיזוג ל-`main`:
+
+1. להחליף את סיסמת Neon ואת `LITELLM_MASTER_KEY`. ההחלפה מנתקת את LiteLLM הפועל עד לעדכון הערכים ב-`server/litellm_config.yaml` וב-`server/.env` והפעלה מחדש.
+2. ליצור `.env` בשורש ה-checkout (`chmod 600`) לפי `.env.example` ו-`apps/server/.env.example`. לשמור על `ENCRYPTION_KEY`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, `MONGO_URI` הקיימים. לעדכן `FRONTEND_URL`, `CLIENT_URL`, `GOOGLE_REDIRECT_URI` לכתובות ללא `/console`.
+3. `sudo docker login ghcr.io` (SSM רץ כ-root).
+4. להגדיר OIDC ו-SSM (סעיף 9) וסודות ב-Environment `production` עם Required reviewers.
+
+בזמן הפריסה הראשונה (השבתה קצרה): ממזגים ל-`main`, וכשה-workflow ממתין לאישור ב-`production` מריצים בשרת:
+
+```bash
+docker stop safe-ai-server-dev litellm-proxy litellm-db
+cd /opt/safeai/SafeAI-613
+git diff > ~/prod-local-changes.patch   # מכיל סודות
+git checkout -- .
+```
+
+את הניקוי מבצעים רק אחרי העצירה: הקונטיינר הישן מריץ את הקוד ישירות מה-checkout.
+
+מאשרים את ה-workflow, ורק לאחר שהצליח מעדכנים את ה-server block של `safeai613.com` ב-nginx (במקום `location /console/`, `/console/api/`, `/api/`, `/` ו-`= /`):
+
+```nginx
+root /var/www/safeai;
+location / { try_files $uri $uri/ /index.html; }
+location /api/ { proxy_pass http://127.0.0.1:3001/; }
+location /console/api/ { proxy_pass http://127.0.0.1:3001/; }  # לקוחות API קיימים
+location /console/ { rewrite ^/console/(.*)$ /$1 permanent; }
+# location /v1 ו-/filter נשארים כפי שהם
+```
+
+`sudo nginx -t && sudo systemctl reload nginx`.
