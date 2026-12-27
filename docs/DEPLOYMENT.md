@@ -219,7 +219,7 @@ server {
 3. `sudo docker login ghcr.io` (SSM רץ כ-root).
 4. להגדיר OIDC ו-SSM (סעיף 9) וסודות ב-Environment `production` עם Required reviewers.
 
-בזמן הפריסה הראשונה (השבתה קצרה):
+בזמן הפריסה הראשונה (השבתה קצרה): ממזגים ל-`main`, וכשה-workflow ממתין לאישור ב-`production` מריצים בשרת:
 
 ```bash
 docker stop safe-ai-server-dev litellm-proxy litellm-db
@@ -230,7 +230,7 @@ git checkout -- .
 
 את הניקוי מבצעים רק אחרי העצירה: הקונטיינר הישן מריץ את הקוד ישירות מה-checkout.
 
-ולעדכן את ה-server block של `safeai613.com` ב-nginx (במקום `location /console/`, `/console/api/`, `/api/`, `/` ו-`= /`):
+מאשרים את ה-workflow, ורק לאחר שהצליח מעדכנים את ה-server block של `safeai613.com` ב-nginx (במקום `location /console/`, `/console/api/`, `/api/`, `/` ו-`= /`):
 
 ```nginx
 root /var/www/safeai;
@@ -241,4 +241,4 @@ location /console/ { rewrite ^/console/(.*)$ /$1 permanent; }
 # location /v1 ו-/filter נשארים כפי שהם
 ```
 
-`sudo nginx -t && sudo systemctl reload nginx`, ואז להריץ את ה-workflow.
+`sudo nginx -t && sudo systemctl reload nginx`.
