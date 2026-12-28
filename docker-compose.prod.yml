@@ -1,8 +1,7 @@
 # Runs on the AWS EC2 instance (both staging and production hosts).
-# Mongo and (the LiteLLM metadata) Postgres are NOT run here — they are managed
-# services (MongoDB Atlas / a hosted Postgres such as Neon) reached via
-# MONGO_URI / DATABASE_URL. This avoids self-hosting stateful databases on a
-# single EC2 box (no backup story, no HA) — see docs/DEPLOYMENT.md.
+# Mongo is a managed service (MongoDB Atlas, via MONGO_URI). LiteLLM's Postgres
+# is either external (DATABASE_URL) or the optional local "postgres" service
+# below (COMPOSE_PROFILES=local-db) - see docs/DEPLOYMENT.md, section 13.
 #
 # The client is NOT part of this stack — there is no dockerized nginx. Each
 # host already runs its own system-level nginx (outside Docker) serving the
@@ -25,7 +24,32 @@ x-logging: &default-logging
     max-file: "3"
 
 services:
+  # Optional local database for LiteLLM. Runs only on hosts whose .env has
+  # COMPOSE_PROFILES=local-db; other hosts keep using their external DATABASE_URL.
+  # Not published on any host port. Backups are this host's responsibility.
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["local-db"]
+    restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 256m
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-litellm}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      POSTGRES_DB: ${POSTGRES_DB:-litellm}
+    volumes:
+      - litellm_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-litellm} -d ${POSTGRES_DB:-litellm}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   litellm:
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: false
     image: ghcr.io/berriai/litellm:main-latest
     restart: unless-stopped
     logging: *default-logging
@@ -93,3 +117,6 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
+
+volumes:
+  litellm_pgdata:
