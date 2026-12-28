@@ -1,0 +1,347 @@
+/* Contact page — built on the global design-system tokens
+   (see docs/UI_STYLE_GUIDE.md).
+
+   Every rule is scoped under .contact-page. ContactPage is imported eagerly
+   by the router, so unscoped .btn / .form-group / .message rules here used
+   to leak onto every page (e.g. turning the login button blue). The shared
+   .btn / input styles come from design-system.css; this file only refines
+   them inside the contact form. */
+
+.contact-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+.contact-page .contact-container {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 44px 48px;
+  box-shadow: var(--shadow-card);
+}
+
+.contact-page .contact-container h1 {
+  text-align: center;
+  color: var(--text-primary);
+  margin: 0 0 8px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.contact-page .contact-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+  font-size: 16px;
+}
+
+/* Design Partner Banner */
+.contact-page .design-partner-banner {
+  background: var(--brand-primary-soft);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  margin-bottom: 32px;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.contact-page .design-partner-icon {
+  font-size: 40px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.contact-page .design-partner-content h3 {
+  font-size: 19px;
+  color: var(--text-primary);
+  margin: 0 0 10px 0;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.contact-page .design-partner-content p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin: 0 0 12px 0;
+}
+
+.contact-page .design-partner-content p:last-child {
+  margin-bottom: 0;
+}
+
+.contact-page .design-partner-highlight {
+  background: var(--bg-surface);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border-inline-start: 3px solid var(--brand-primary);
+  font-weight: 600;
+  color: var(--text-primary) !important;
+}
+
+/* Guides Link Section */
+.contact-page .guides-link-section {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-default);
+}
+
+.contact-page .guides-link-section p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.contact-page .guides-link-button {
+  display: inline-block;
+  background: var(--brand-primary);
+  color: var(--text-inverse);
+  border: 1px solid var(--brand-primary);
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out),
+    color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+  margin-inline-end: 10px;
+  margin-bottom: 8px;
+}
+
+.contact-page .guides-link-button:hover {
+  background: var(--brand-primary-hover);
+  border-color: var(--brand-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.contact-page .guides-link-button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.contact-page .guides-link-button.secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+}
+
+.contact-page .guides-link-button.secondary:hover {
+  background: var(--bg-surface);
+  border-color: var(--brand-primary);
+  color: var(--brand-primary-hover);
+  box-shadow: none;
+}
+
+.contact-page .contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-page .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.contact-page .form-group label {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.contact-page .form-group input,
+.contact-page .form-group select,
+.contact-page .form-group textarea {
+  padding: 11px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-family: inherit;
+  transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.contact-page .form-group input:focus,
+.contact-page .form-group select:focus,
+.contact-page .form-group textarea:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.contact-page .form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.7;
+}
+
+.contact-page .message {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-weight: 500;
+}
+
+.contact-page .message.success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.contact-page .message.error {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+/* Buttons: base look comes from design-system.css (.btn, .btn-primary,
+   .btn-secondary, .btn-danger); only the size is refined here. */
+.contact-page .btn {
+  padding: 11px 22px;
+  font-size: 14px;
+}
+
+.contact-page .btn-danger {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--text-inverse);
+}
+
+.contact-page .btn-danger:hover:not(:disabled) {
+  background: var(--color-danger);
+  filter: brightness(0.92);
+}
+
+.contact-page .screen-capture-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.contact-page .capture-hint {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.contact-page .attachment-preview-list {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.contact-page .attachment-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 280px;
+}
+
+.contact-page .attachment-thumb-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.contact-page .attachment-preview img,
+.contact-page .attachment-preview video {
+  max-width: 100%;
+  max-height: 260px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  display: block;
+}
+
+.contact-page .attachment-spinner-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--bg-surface) 60%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+.contact-page .attachment-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--brand-primary-soft);
+  border-top-color: var(--brand-primary);
+  border-radius: 50%;
+  animation: attachment-spin 0.8s linear infinite;
+}
+
+@keyframes attachment-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.contact-page .attachment-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-danger);
+  font-size: 13px;
+}
+
+.contact-page .login-required {
+  text-align: center;
+  padding: 24px 0 8px;
+}
+
+.contact-page .login-required p {
+  font-size: 16px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .contact-page {
+    padding: 24px 16px 48px;
+  }
+
+  .contact-page .contact-container {
+    padding: 28px 22px;
+    border-radius: var(--radius-md);
+  }
+
+  .contact-page .contact-container h1 {
+    font-size: 28px;
+  }
+
+  .contact-page .design-partner-banner {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .contact-page .design-partner-icon {
+    font-size: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-page .guides-link-button,
+  .contact-page .form-group input,
+  .contact-page .form-group select,
+  .contact-page .form-group textarea {
+    transition: none;
+  }
+
+  .contact-page .guides-link-button:hover {
+    transform: none;
+  }
+
+  /* Keep the upload spinner as a static ring instead of spinning */
+  .contact-page .attachment-spinner {
+    animation: none;
+  }
+}

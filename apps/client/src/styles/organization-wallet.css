@@ -1,0 +1,321 @@
+/* Organization wallet / users / invoices pages — solid version of the site
+   design language (design-system tokens only, see docs/UI_STYLE_GUIDE.md). */
+
+.organization-page {
+  text-align: start;
+  padding: 20px;
+  font-family: inherit;
+  color: var(--text-primary);
+}
+
+.organization-page h1 {
+  margin-bottom: 24px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.organization-page .organization-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) 360px;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.organization-page .organization-info-card,
+.organization-page .wallet-card {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.organization-page .organization-info-card h2 {
+  margin: 0 0 12px 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.organization-page .organization-info-card p {
+  margin: 8px 0;
+  line-height: 1.6;
+}
+
+.organization-page .org-info-header,
+.organization-page .org-users-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.organization-page .org-edit-button {
+  padding: 6px 14px;
+  background-color: var(--bg-surface);
+  color: var(--brand-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+.organization-page .org-edit-button:hover {
+  border-color: var(--brand-secondary);
+  background-color: var(--brand-secondary-soft);
+}
+
+.organization-page .org-edit-button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.organization-page .org-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.organization-page .org-edit-input {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.organization-page .email-autocomplete {
+  position: relative;
+  width: 100%;
+}
+
+.organization-page .email-autocomplete-list {
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  margin-top: 4px;
+  max-height: 180px;
+  overflow-y: auto;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  z-index: 20;
+}
+
+.organization-page .email-autocomplete-item {
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: start;
+  direction: ltr;
+  transition: background-color 0.2s var(--ease-out);
+}
+
+.organization-page .email-autocomplete-item:hover,
+.organization-page .email-autocomplete-item.active {
+  background-color: var(--bg-elevated);
+}
+
+.organization-page .org-edit-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.organization-page .wallet-title {
+  margin: 0 0 10px 0;
+  color: var(--brand-secondary);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.organization-page .wallet-balance {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  margin: 10px 0;
+}
+
+.organization-page .wallet-balance-amount {
+  color: var(--color-success);
+}
+
+.organization-page .simulation-warning {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  margin: 18px 0;
+}
+
+.organization-page .topup-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.organization-page .topup-input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  font-size: 14px;
+}
+
+.organization-page .topup-button,
+.organization-page .retry-button {
+  padding: 10px 18px;
+  background-color: var(--brand-secondary);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+  transition: background-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+.organization-page .topup-button {
+  min-width: 120px;
+}
+
+.organization-page .topup-button:hover:not(:disabled),
+.organization-page .retry-button:hover:not(:disabled) {
+  background-color: var(--brand-secondary-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.organization-page .topup-button:focus-visible,
+.organization-page .retry-button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.organization-page .topup-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.organization-page .organization-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 20px;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  font-size: 14px;
+}
+
+.organization-page .organization-table th,
+.organization-page .organization-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border-muted);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.organization-page .organization-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.organization-page .organization-table thead {
+  background-color: var(--bg-elevated);
+}
+
+.organization-page .organization-table th {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom-color: var(--border-default);
+}
+
+.organization-page .organization-table tbody tr {
+  background-color: var(--bg-surface);
+  transition: background-color 0.2s var(--ease-out);
+}
+
+.organization-page .organization-table tbody tr:hover {
+  background-color: var(--bg-elevated);
+}
+
+.organization-page .status-cell {
+  text-align: start;
+}
+
+.organization-page .status-pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  color: var(--text-inverse);
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 80px;
+  text-align: center;
+}
+
+.organization-page .error-title {
+  color: var(--color-danger);
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+
+.organization-page .error-text {
+  color: var(--color-danger);
+  margin-bottom: 16px;
+}
+
+.organization-page .org-profiles-list {
+  list-style: none;
+  margin: 0 0 16px 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.organization-page .org-profiles-list-item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-muted);
+}
+
+.organization-page .org-profiles-list-item label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.organization-page .org-profiles-list-name {
+  font-weight: 600;
+}
+
+.organization-page .org-profiles-list-meta {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.organization-page .org-profiles-success {
+  color: var(--color-success);
+  margin-bottom: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .organization-page .org-edit-button,
+  .organization-page .email-autocomplete-item,
+  .organization-page .topup-button,
+  .organization-page .retry-button,
+  .organization-page .organization-table tbody tr {
+    transition: none;
+  }
+
+  .organization-page .topup-button:hover:not(:disabled),
+  .organization-page .retry-button:hover:not(:disabled) {
+    transform: none;
+  }
+}

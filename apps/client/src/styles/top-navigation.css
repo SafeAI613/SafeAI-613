@@ -1,0 +1,311 @@
+/* Top navigation — frosted bar in the showcase style (design-system tokens) */
+
+.top-navigation {
+  background-color: color-mix(in srgb, var(--bg-surface) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-default);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.top-nav-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Brand Section */
+.top-nav-brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.top-navigation .brand-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 18px;
+  transition: opacity 0.2s;
+}
+
+.top-navigation .brand-link:hover {
+  opacity: 0.8;
+}
+
+.top-navigation .brand-logo {
+  height: 48px;
+  width: auto;
+}
+
+.top-navigation .brand-name {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* Navigation Links */
+.top-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.top-nav-link {
+  padding: 8px 12px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s, color 0.2s;
+  background: none;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.top-nav-link:hover {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.top-nav-link.active {
+  background-color: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  font-weight: 600;
+}
+
+/* Navigation Buttons */
+.top-nav-btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s var(--ease-out), box-shadow 0.2s;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top-nav-btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+}
+
+.top-nav-btn-secondary:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.top-nav-btn-primary {
+  background-color: var(--brand-primary);
+  color: var(--text-inverse);
+  border: 1px solid var(--brand-primary);
+}
+
+.top-nav-btn-primary:hover {
+  background-color: var(--brand-primary-hover);
+  border-color: var(--brand-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -12px rgba(16, 163, 127, 0.6);
+}
+
+/* User Menu */
+.top-navigation .user-menu-container {
+  position: relative;
+}
+
+.top-navigation .user-menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.top-navigation .user-menu-trigger:hover {
+  border-color: var(--brand-primary);
+}
+
+.top-navigation .user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+  color: var(--text-inverse);  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.top-navigation .user-name {
+  font-weight: 500;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-navigation .dropdown-arrow {
+  transition: transform 0.2s;
+  color: var(--text-muted);
+}
+
+.top-navigation .dropdown-arrow.open {
+  transform: rotate(180deg);
+}
+
+/* User Menu Dropdown */
+.top-navigation .user-menu-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0; /* opens back toward the page in both RTL and LTR */
+  min-width: 240px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 8px;
+  z-index: 1001;
+  animation: top-nav-slide-down 0.2s ease;
+}
+
+@keyframes top-nav-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.top-navigation .user-menu-header {
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-elevated);
+}
+
+.top-navigation .user-menu-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.top-navigation .user-menu-email {
+  font-size: 13px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-navigation .user-menu-divider {
+  height: 1px;
+  background-color: var(--border-default);
+  margin: 8px 0;
+}
+
+.top-navigation .user-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s, color 0.2s;
+  cursor: pointer;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: start;
+}
+
+.top-navigation .user-menu-item:hover {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.top-navigation .user-menu-item svg {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .top-nav-container {
+    padding: 0 16px;
+    height: 56px;
+  }
+
+  .top-navigation .brand-name {
+    font-size: 16px;
+  }
+
+  .top-navigation .brand-logo {
+    height: 28px;
+  }
+
+  .top-nav-links {
+    gap: 4px;
+  }
+
+  .top-nav-link {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  .top-nav-btn {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .top-navigation .user-name {
+    display: none;
+  }
+
+  .top-navigation .user-menu-trigger {
+    padding: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .top-nav-link:not(.active) {
+    display: none;
+  }
+
+  /* Keep both auth buttons on small phones — returning users need "login"
+     most — and just make them compact instead of hiding one. */
+  .top-nav-btn {
+    padding: 6px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}

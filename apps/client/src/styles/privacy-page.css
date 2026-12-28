@@ -1,0 +1,233 @@
+/* Privacy policy — article-style reading column on the global tokens
+   (see docs/UI_STYLE_GUIDE.md). Logical properties keep it correct in
+   both RTL and LTR. */
+
+.privacy-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+.privacy-page .privacy-container {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 48px 56px;
+  box-shadow: var(--shadow-card);
+}
+
+.privacy-page .privacy-container h1 {
+  text-align: center;
+  color: var(--text-primary);
+  margin: 0 0 10px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* "Last updated" as a soft chip under the title */
+.privacy-page .privacy-updated {
+  display: table;
+  margin: 0 auto 40px;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+  text-align: center;
+}
+
+.privacy-page .privacy-section {
+  margin-bottom: 36px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border-muted);
+}
+
+.privacy-page .privacy-section:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Section heading with a short brand accent bar */
+.privacy-page .privacy-section h2 {
+  position: relative;
+  color: var(--text-primary);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 16px;
+  padding-top: 14px;
+}
+
+.privacy-page .privacy-section h2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: 32px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-primary);
+}
+
+.privacy-page .privacy-section h3 {
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: 700;
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+
+.privacy-page .privacy-section p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 16px;
+  text-align: start;
+}
+
+.privacy-page .privacy-section ul {
+  list-style: none;
+  padding-inline-start: 0;
+  margin: 16px 0;
+}
+
+.privacy-page .privacy-section ul li {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 8px;
+  padding-inline-start: 22px;
+  position: relative;
+  text-align: start;
+}
+
+.privacy-page .privacy-section ul li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 4px;
+  top: calc(0.9em - 3.5px); /* centered on the first 1.8 line */
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-primary);
+}
+
+.privacy-page .privacy-section a {
+  color: var(--link-color);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.privacy-page .privacy-section a:hover {
+  color: var(--link-color-hover);
+}
+
+/* Tables: separate borders so the outer corners can be rounded */
+.privacy-page .privacy-section table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 16px 0;
+  font-size: 14px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.privacy-page .privacy-section th,
+.privacy-page .privacy-section td {
+  border-bottom: 1px solid var(--border-muted);
+  border-inline-start: 1px solid var(--border-muted);
+  padding: 10px 14px;
+  text-align: start;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.privacy-page .privacy-section tr > :first-child {
+  border-inline-start: none;
+}
+
+.privacy-page .privacy-section tr:last-child > td {
+  border-bottom: none;
+}
+
+.privacy-page .privacy-section th {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-weight: 700;
+  border-bottom-color: var(--border-default);
+}
+
+.privacy-page .privacy-contact-box {
+  background: var(--brand-primary-soft);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  text-align: center;
+}
+
+.privacy-page .privacy-contact-box p {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.privacy-page .privacy-contact-box p:last-child {
+  margin-bottom: 0;
+}
+
+.privacy-page .privacy-contact-box a {
+  color: var(--brand-primary);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: color 0.2s var(--ease-out);
+}
+
+.privacy-page .privacy-contact-box a:hover {
+  color: var(--brand-primary-hover);
+  text-decoration: underline;
+}
+
+.privacy-page .privacy-contact-box a:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+@media (max-width: 768px) {
+  .privacy-page {
+    padding: 24px 16px 48px;
+  }
+
+  .privacy-page .privacy-container {
+    padding: 28px 22px;
+    border-radius: var(--radius-md);
+  }
+
+  .privacy-page .privacy-container h1 {
+    font-size: 28px;
+  }
+
+  .privacy-page .privacy-section h2 {
+    font-size: 19px;
+  }
+
+  .privacy-page .privacy-section h3 {
+    font-size: 16px;
+  }
+
+  .privacy-page .privacy-section p,
+  .privacy-page .privacy-section ul li {
+    font-size: 14px;
+  }
+
+  .privacy-page .privacy-section table {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .privacy-page .privacy-contact-box a {
+    transition: none;
+  }
+}

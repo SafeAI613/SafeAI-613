@@ -1,0 +1,252 @@
+/* About page — a calm, article-style reading column built on the global
+   design-system tokens (see docs/UI_STYLE_GUIDE.md). The page entrance
+   animation comes from SiteLayout (.site-page), so none is added here. */
+
+.about-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+.about-page .about-container {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 48px 56px;
+  box-shadow: var(--shadow-card);
+}
+
+.about-page .about-container h1 {
+  text-align: center;
+  color: var(--text-primary);
+  margin: 0 0 40px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.about-page .about-section {
+  margin-bottom: 40px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--border-muted);
+}
+
+.about-page .about-section:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Section heading with a short brand accent bar */
+.about-page .about-section h2 {
+  position: relative;
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 18px;
+  padding-top: 14px;
+}
+
+.about-page .about-section h2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: 32px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-primary);
+}
+
+.about-page .about-section h3 {
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 28px;
+  margin-bottom: 10px;
+}
+
+.about-page .about-section p {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 16px;
+  text-align: start;
+}
+
+.about-page .about-section ul {
+  list-style: none;
+  padding-inline-start: 0;
+  margin: 16px 0;
+}
+
+.about-page .about-section ul li {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 8px;
+  padding-inline-start: 22px;
+  position: relative;
+  text-align: start;
+}
+
+.about-page .about-section ul li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 4px;
+  top: calc(0.9em - 3.5px); /* centered on the first 1.8 line */
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-primary);
+}
+
+/* The provider illustration is a fixed-size inline SVG — keep it inside
+   the reading column on narrow screens. */
+.about-page .about-section svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.about-page .about-cta {
+  background: var(--brand-primary-soft);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.about-page .about-cta h2 {
+  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+
+.about-page .about-cta h3 {
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 28px;
+  margin-bottom: 12px;
+}
+
+.about-page .about-cta p {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.about-page .about-cta .btn {
+  display: inline-flex;
+  padding: 12px 28px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  transition: background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out),
+    color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+  margin: 0;
+}
+
+.about-page .about-cta .btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.about-page .about-cta .btn-primary {
+  background: var(--brand-primary);
+  color: var(--text-inverse);
+  border: 1px solid var(--brand-primary);
+}
+
+.about-page .about-cta .btn-primary:hover {
+  background: var(--brand-primary-hover);
+  border-color: var(--brand-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.about-page .about-cta .btn-secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+}
+
+.about-page .about-cta .btn-secondary:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary-hover);
+  transform: translateY(-1px);
+}
+
+.about-page .cta-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .about-page {
+    padding: 24px 16px 48px;
+  }
+
+  .about-page .about-container {
+    padding: 28px 22px;
+    border-radius: var(--radius-md);
+  }
+
+  .about-page .about-container h1 {
+    font-size: 28px;
+    margin-bottom: 28px;
+  }
+
+  .about-page .about-section h2 {
+    font-size: 20px;
+  }
+
+  .about-page .about-section h3 {
+    font-size: 17px;
+  }
+
+  .about-page .about-section p,
+  .about-page .about-section ul li {
+    font-size: 15px;
+  }
+
+  .about-page .about-cta {
+    padding: 24px 20px;
+  }
+
+  .about-page .about-cta h2 {
+    font-size: 22px;
+  }
+
+  .about-page .about-cta h3 {
+    font-size: 18px;
+  }
+
+  .about-page .cta-buttons {
+    flex-direction: column;
+  }
+
+  .about-page .about-cta .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page .about-cta .btn {
+    transition: none;
+  }
+
+  .about-page .about-cta .btn:hover {
+    transform: none;
+  }
+}

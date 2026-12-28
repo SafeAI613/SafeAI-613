@@ -1,212 +1,132 @@
-# מבנה הניתוב החדש של הקליינט (Client Routing Structure)
+# מבנה הניתוב של הקליינט (Client Routing Structure)
 
-## סקירה כללית
+## עיקרון
 
-המערכת עברה ממבנה ניתוב פשוט למבנה מודרני עם אימות מלא, הפרדה בין דפים ציבוריים ומוגנים, וזרימת משתמש משופרת.
+האתר הוא **דף בית אחד (Gateway)** שמציג את SafeAI, וממנו נכנסים לשתי פלטפורמות נפרדות.
+כל פלטפורמה יושבת תחת prefix משלה ומקבלת **layout משלה** (סיידבר, צבעים, ניווט):
 
-## דפים עיקריים
+| אזור | נתיב | מטרה | גישה |
+|------|------|------|------|
+| Gateway | `/` | הסבר על SafeAI ובחירת פלטפורמה | ציבורי |
+| דפי היכרות | `/welcome/hub`, `/welcome/platform` | דף נחיתה לכל פלטפורמה לפני הכניסה אליה | ציבורי |
+| **SafeAI Platform** | `/platform/*` | שימוש ב-SafeAI כספק AI: מפתחות API, שימוש, חיוב, ארגונים | `/platform` — דף היכרות לאורחים; כל השאר דורש התחברות |
+| **SafeAI Hub** | `/hub/*` | שיתוף ידע: חדשות, פורום, מאמרים, קורסים, פרויקטים, סוכנים | קריאה ציבורית; פעולות (פרסום, תגובה, הגשה) דורשות התחברות |
+| משותף | `/login`, `/register`, `/about`, `/contact`, `/privacy`... | התחברות ודפים כלליים | לפי הדף |
 
-### 1. **LandingPage** (`/`)
-- **תיאור**: דף הנחיתה הראשי של האתר
-- **גישה**: ציבורי
-- **תכונות**:
-  - אודות החברה (AboutCompany)
-  - המוצרים שלנו (Products)
-  - כפתורי התחברות והרשמה בניווט
-- **שינויים**: הוסר `AuthForm` הישן, הוחלף בכפתורי ניווט ל-`/login` ו-`/register`
+זו אפליקציית SPA אחת (build אחד, התחברות אחת). בפרודקשן היא מוגשת תחת `/console/` דרך `VITE_BASE_PATH` — כל הנתיבים כאן יחסיים ל-basename הזה.
 
-### 2. **SafeAIUIPage** (`/safeai-ui`)
-- **תיאור**: דשבורד ראשי למשתמשים מחוברים
-- **גישה**: מוגן (Protected Route)
-- **תכונות**:
-  - **למנהלים (Admin)**:
-    - ניהול פרופילים (ProfilesManagement)
-    - ניהול משתמשים (UsersManagement)
-  - **למשתמשים רגילים (User)**:
-    - לוח משתמש (UserDashboard)
-    - מפתחות API (UserApiKeysPage)
-    - סטטיסטיקות (Statistics)
+## קבצים מרכזיים
 
-## דפי אימות (Authentication Pages)
+| קובץ | תפקיד |
+|------|-------|
+| `apps/client/src/router/paths.ts` | **מקור האמת לכל הנתיבים** (`ROUTES`), טבלת הפניות מנתיבים ישנים (`LEGACY_REDIRECTS`), `safeNextPath()` ו-`loginPath()` |
+| `apps/client/src/router/AppRouter.tsx` | הגדרת ה-routes, מקובצים לפי layout |
+| `apps/client/src/router/guards.tsx` | `ProtectedRoute` ו-`PublicRoute` |
+| `apps/client/src/router/LegacyRedirect.tsx` | הפניה מנתיב ישן לחדש, כולל query ו-hash |
+| `apps/client/src/layout/SiteLayout.tsx` | layout לדפי ה-Gateway: ניווט עליון (`TopNavigation`) + באנר בטא |
+| `apps/client/src/layout/PlatformLayout.tsx` | layout של Platform: סיידבר Platform |
+| `apps/client/src/layout/HubLayout.tsx` | layout של Hub: סיידבר Hub + קישור התחברות לאורחים |
 
-### 3. **LoginForm** (`/login`)
-- **תיאור**: דף התחברות
-- **גישה**: ציבורי (PublicRoute - מפנה לדשבורד אם כבר מחובר)
-- **תכונות**:
-  - טופס התחברות עם אימייל וסיסמה
-  - קישור לשכחתי סיסמה (`/forgot-password`)
-  - קישור להרשמה (`/register`)
-  - שמירת tokens ב-localStorage
-  - ניווט אוטומטי ל-`/safeai-ui` לאחר התחברות מוצלחת
+**כלל:** לא כותבים מחרוזת נתיב בתוך קומפוננטה — מייבאים מ-`ROUTES`. כך אפשר להזיז route בלי לחפש כל קישור אליו. לנתיב עם פרמטר: `generatePath(ROUTES.hub.forumPost, { id })`. לקישור פנימי תמיד `<Link>` / `navigate()` ולא `<a href>` — אחרת ה-basename `/console/` של פרודקשן לא מתווסף.
 
-### 4. **RegisterForm** (`/register`)
-- **תיאור**: דף הרשמה
-- **גישה**: ציבורי (PublicRoute - מפנה לדשבורד אם כבר מחובר)
-- **תכונות**:
-  - טופס הרשמה מלא עם:
-    - שם מלא
-    - אימייל
-    - סיסמה (עם אימות חוזק)
-    - אימות סיסמה
-    - ארגון (אופציונלי)
-    - בחירת פרופיל AI (אופציונלי)
-    - מצב שימוש (BYOK/MANAGED)
-  - אימות סיסמה חזק (8+ תווים, אותיות גדולות/קטנות, ספרות)
-  - ניווט ל-`/api-key-display` לאחר הרשמה מוצלחת
+**ניווט:** `TopNavigation` מוצג רק בדפי ה-Gateway, וזהה לאורח ולמחובר: SafeAI Hub, SafeAI Platform, למה?, צור קשר, ומימין התחברות/הרשמה או תפריט משתמש. בדף הבית עצמו הקישורים מוסתרים — הדף בנוי מחמישה מקטעים באותם נושאים, ומקטעי Hub ו-Platform מובילים לדפי ההיכרות (`/welcome/*`) ורק משם לפלטפורמה. בתוך פלטפורמה הסיידבר שלה מחליף אותו.
 
-### 5. **ApiKeyDisplay** (`/api-key-display`)
-- **תיאור**: הצגת מפתח API חד-פעמי לאחר הרשמה
-- **גישה**: מוגן (Protected Route)
-- **תכונות**:
-  - הצגת מפתח API בצורה בולטת
-  - אזהרה שזו ההזדמנות האחרונה לראות את המפתח
-  - כפתור העתקה ללוח
-  - כפתור הורדה כקובץ טקסט
-  - דוגמאות שימוש (Python)
-  - ניווט ל-`/safeai-ui` לאחר אישור
+## התחברות וחזרה לדף המקורי (`?next=`)
 
-### 6. **EmailVerification** (`/verify-email/:token`)
-- **תיאור**: אימות כתובת אימייל
-- **גישה**: ציבורי
-- **תכונות**:
-  - אימות אוטומטי של token
-  - הצגת סטטוס (טוען/הצלחה/שגיאה)
-  - ניווט אוטומטי ל-`/login` לאחר 3 שניות במקרה של הצלחה
-  - כפתורים לחזרה להתחברות או הרשמה מחדש במקרה של שגיאה
+- `ProtectedRoute` — אורח מועבר ל-`/login?next=<הדף שביקש>`.
+- `LoginForm` — אחרי התחברות מוצלחת חוזר ל-`next`; בלי `next` — לדף הבית `/`.
+- `PublicRoute` — משתמש מחובר שמגיע לדף אורחים (login, register, דף ההיכרות של Platform) מועבר ל-`next`, או ל-`redirectTo` אם הוגדר, או ל-`/`.
+- `safeNextPath()` מקבל רק נתיב יחסי באותו אתר (מתחיל ב-`/` ולא ב-`//`) — הגנה מפני open-redirect.
 
-## רכיבי ניתוב (Route Components)
+## טאבים של האזור האישי
 
-### ProtectedRoute
-```typescript
-function ProtectedRoute({ children }: { children: React.ReactNode }) {
-  const accessToken = localStorage.getItem("accessToken");
-  const user = localStorage.getItem("user");
+`SafeAIUIPage` (ב-`pages/SafeAIUIPage.tsx`) מציג טאב לפי `:section` ב-URL (אפשר לשלוח קישור לטאב, ו-refresh/back עובדים). הטאבים המותרים לכל תפקיד מוגדרים ב-`ROLE_SECTIONS`, והראשון הוא ברירת המחדל:
 
-  if (!accessToken || !user) {
-    return <Navigate to="/login" replace />;
-  }
+| תפקיד | אזור | טאבים |
+|-------|------|-------|
+| `user` | `/platform/account` | `overview`, `statistics`, `api-keys`, `requests`, `billing` |
+| `org_owner` | `/platform/account` | `org-statistics`, `org-users` |
+| `admin` | `/platform/admin` | `statistics`, `profiles`, `users`, `organizations`, `all-requests`, `request-logs`, `contact-types` |
 
-  return <>{children}</>;
-}
-```
-- **מטרה**: הגנה על דפים שדורשים אימות
-- **לוגיקה**: בודק אם קיימים `accessToken` ו-`user` ב-localStorage
-- **במקרה של כישלון**: מפנה ל-`/login`
+טאב לא מוכר, טאב של תפקיד אחר, או האזור הלא נכון לתפקיד → הפניה לטאב ברירת המחדל של התפקיד. קישור לטאב: `` `${ROUTES.platform.account}/requests` ``.
 
-### PublicRoute
-```typescript
-function PublicRoute({ children }: { children: React.ReactNode }) {
-  const accessToken = localStorage.getItem("accessToken");
-  const user = localStorage.getItem("user");
+## הפניות מנתיבים ישנים
 
-  if (accessToken && user) {
-    return <Navigate to="/safeai-ui" replace />;
-  }
+כשנתיב זז, מוסיפים שורה ל-`LEGACY_REDIRECTS` ב-`paths.ts` במקום למחוק את הנתיב הישן — כך קישורים במיילים, סימניות ומנועי חיפוש ממשיכים לעבוד (המקבילה ב-SPA להפניה קבועה 301).
 
-  return <>{children}</>;
-}
-```
-- **מטרה**: מניעת גישה לדפי אימות למשתמשים מחוברים
-- **לוגיקה**: בודק אם המשתמש כבר מחובר
-- **במקרה של הצלחה**: מפנה ל-`/safeai-ui`
+**לא מזיזים** נתיבים שמערכות חיצוניות שולחות אליהם: `/verify-email/:token`, `/reset-password/:token` (קישורים במייל), ו-`/organizations/:id/wallet/payme/*` (PayMe).
 
-## מבנה הניתוב המלא
+## מפת הנתיבים הנוכחית
 
 ```
-/                           → LandingPage (ציבורי)
-/login                      → LoginForm (PublicRoute)
-/register                   → RegisterForm (PublicRoute)
-/verify-email/:token        → EmailVerification (ציבורי)
-/api-key-display            → ApiKeyDisplay (ProtectedRoute)
-/safeai-ui                  → SafeAIUIPage (ProtectedRoute)
-/*                          → NotFound (404)
+/                         → LandingPageV2 (Gateway — 5 מקטעים)
+/welcome/hub              → HubIntroPage
+/welcome/platform         → PlatformIntroPage
+
+/platform                       → PlatformIntroPage (אורחים; מחובר → /platform/dashboard)
+/platform/dashboard             → SafeAIPlatformHomePage
+/platform/account/:section      → SafeAIUIPage — אזור אישי (user, org_owner)
+/platform/admin/:section        → SafeAIUIPage — ניהול מערכת (admin)
+/platform/requests/:id          → RequestDetails
+/platform/organization/users    → OrganizationUsersPage
+/platform/organization/invoices → OrganizationInvoicesPage
+/platform/changelog             → ActivityLogPage
+/platform/api-key-created       → ApiKeyDisplay (הצגה חד-פעמית של מפתח חדש; המפתח מגיע ב-navigation state)
+
+/hub                            → SafeAIHubHomePage
+/hub/news, /hub/news/:id        → AiNewsPage, AiNewsDetailsPage
+/hub/forum, /hub/forum/:id      → ForumPage, PostThreadPage
+/hub/articles, /hub/articles/:slug → ArticlesPage, ArticlePage
+/hub/courses                    → CoursesPage
+/hub/guides                     → RecommendedGuidesPage
+/hub/projects                   → TenderBoardPage (לוח פרויקטים)
+/hub/agents                     → AgentsIndexPage (layout עם טאבים) + AgentsMarketplace
+/hub/agents/submit              → AgentSubmitPage (מוגן)
+/hub/agents/stats               → AgentStatsPage
+/hub/agents/:id                 → AgentDetailPage
+/hub/agents/download            → AgentDownloadsPage (טאב "אפליקציית Desktop"; קישורי ההורדה ב-DESKTOP_DOWNLOADS)
+/hub/admin/articles             → AdminArticlesPage (מוגן; השרת אוכף admin)
+
+כל `/hub/*` ציבורי לקריאה, חוץ מהגשת סוכן וניהול מאמרים (מוגנים). `HubLayout` עוטף את התוכן ב-`ErrorBoundary` שמתאפס במעבר דף, ומציג לאורחים קישור "התחברות" שמחזיר לאותו דף.
+
+כל `/platform/*` (חוץ מ-`/platform` עצמו) מוגן ומוצג בתוך `PlatformLayout`, שעוטף את התוכן ב-`ErrorBoundary` אחד שמתאפס במעבר דף.
+
+הפניות מנתיבים ישנים (`LEGACY_REDIRECTS`):
+
+```
+/safeai-platform          → /platform/dashboard
+/safeai-hub               → /hub
+/landing-preview          → /
+/safeai-ui                → /platform/account   (מקושר גם ממיילים של השרת)
+/admin/all-requests       → /platform/admin/all-requests
+/admin/organizations      → /platform/admin/organizations
+/request/:id              → /platform/requests/:id
+/organization/users       → /platform/organization/users
+/organization/invoices    → /platform/organization/invoices
+/activity-log             → /platform/changelog
+/api-key-display          → /platform/api-key-created
+/forum, /forum/post/:id   → /hub/forum, /hub/forum/:id
+/ai-news, /ai-news/:id    → /hub/news, /hub/news/:id
+/docs, /docs/:slug        → /hub/articles, /hub/articles/:slug
+/courses                  → /hub/courses
+/recommended-guides       → /hub/guides
+/tender-board             → /hub/projects   (מקושר גם ממיילים של השרת, עם query)
+/agents-marketplace[/...] → /hub/agents[/...]
+/download-agents          → /hub/agents/download
+/admin/articles           → /hub/admin/articles
 ```
 
-## זרימת משתמש (User Flow)
+שאר הדפים עדיין בנתיבים הישנים תחת `SiteLayout`, עד שיועברו לפי התוכנית למטה.
 
-### הרשמה חדשה:
-1. משתמש נכנס ל-`/` (LandingPage)
-2. לוחץ על "הרשמה" → מועבר ל-`/register`
-3. ממלא טופס הרשמה
-4. לאחר הרשמה מוצלחת → מועבר ל-`/api-key-display`
-5. שומר את מפתח ה-API
-6. לוחץ "המשך לדשבורד" → מועבר ל-`/safeai-ui`
+## תוכנית ההעברה (PRs הדרגתיים מול `develop`)
 
-### התחברות:
-1. משתמש נכנס ל-`/` (LandingPage)
-2. לוחץ על "התחברות" → מועבר ל-`/login`
-3. מזין אימייל וסיסמה
-4. לאחר התחברות מוצלחת → מועבר ל-`/safeai-ui`
+1. **תשתית** ✅ — `ROUTES`, guards עם `next`, layouts לכל פלטפורמה, מנגנון הפניות, דפי הבית של שתי הפלטפורמות.
+2. **Platform** ✅ — העברת האזור האישי (`/safeai-ui` והטאבים שלו), מפתחות API, בקשות, חשבוניות ארגון, ניהול מערכת (`/platform/admin/*`), ו-`/activity-log` כ-changelog של הפלטפורמה (`/platform/changelog`).
+3. **Hub** ✅ — העברת חדשות, פורום, מאמרים (`/docs`), קורסים, מדריכים מומלצים, לוח פרויקטים, מרקטפלייס הסוכנים והורדת הסוכנים, וניהול תוכן (`/hub/admin/*`). קריאה ציבורית בכל אלה.
+4. **ניקוי** ✅ — הסרת קוד מת של ניתוב/layout (`AppLayout`, `Sidebar`, `LandingPage`/`HomePage` הישנים ורכיביהם, `GoogleAuthCallback`, `AuthForm`, `DocsPage` הישן — `/docs-old` מפנה עכשיו למאמרים), איחוד הניווט העליון והסרת הכותרת הכפולה מדף הבית, וכל הנתיבים שנותרו עברו ל-`ROUTES`.
 
-### אימות אימייל:
-1. משתמש מקבל מייל עם קישור
-2. לוחץ על הקישור → מועבר ל-`/verify-email/:token`
-3. המערכת מאמתת את ה-token
-4. לאחר 3 שניות → מועבר ל-`/login`
+## המשך מומלץ (מחוץ לתוכנית)
 
-## שינויים עיקריים
-
-### הוסר:
-- ❌ `AuthForm` הישן מ-`LandingPage`
-- ❌ לוגיקת אימות פשוטה (admin@safeai.com)
-- ❌ מבנה ניתוב פשוט ללא הגנה
-
-### נוסף:
-- ✅ `LoginForm` נפרד
-- ✅ `RegisterForm` נפרד עם אימות מלא
-- ✅ `ApiKeyDisplay` להצגת מפתח חד-פעמי
-- ✅ `EmailVerification` לאימות אימייל
-- ✅ `ProtectedRoute` להגנה על דפים
-- ✅ `PublicRoute` למניעת גישה כפולה
-- ✅ ניהול tokens מלא (accessToken, refreshToken)
-- ✅ אימות סיסמה חזק
-- ✅ בחירת פרופיל AI בהרשמה
-
-## קבצים שהשתנו
-
-1. **`client/src/router/AppRouter.tsx`** - מבנה ניתוב חדש לגמרי
-2. **`client/src/pages/LandingPage.tsx`** - הוסר AuthForm, נוספו כפתורי ניווט
-3. **`client/src/styles/landing-page.css`** - נוספו סגנונות:
-   - `.landing-nav-btn-primary` - כפתור הרשמה מודגש
-   - `.auth-title` - כותרת לדפי אימות
-   - `.form-footer` - פוטר לטפסים
-
-## דפים שלא השתנו (לא רלוונטיים כרגע)
-
-הדפים הבאים נשארו במערכת אך לא בשימוש פעיל:
-- `HomePage`
-- `FilterAdminPage`
-- `TasksList`, `AddTask`, `UpdateTask`
-- `TableView`
-- `GrafsCompo`
-
-ניתן לשקול הסרתם או שילובם בעתיד.
-
-## הערות טכניות
-
-### LocalStorage Keys:
-- `accessToken` - JWT token לאימות
-- `refreshToken` - JWT token לרענון
-- `user` - אובייקט משתמש (JSON)
-- `userRole` - תפקיד המשתמש (admin/user)
-
-### API Endpoints בשימוש:
-- `POST /api/auth/login` - התחברות
-- `POST /api/auth/register` - הרשמה
-- `GET /api/auth/verify-email/:token` - אימות אימייל
-- `GET /api/profiles` - קבלת רשימת פרופילים
-
-## המלצות לעתיד
-
-1. **הוספת Forgot Password Flow** - כרגע יש קישור אך אין דף
-2. **Context API או Redux** - במקום localStorage ישיר
-3. **Token Refresh Logic** - רענון אוטומטי של tokens
-4. **Loading States** - מצבי טעינה גלובליים
-5. **Error Boundaries** - טיפול בשגיאות ברמת האפליקציה
-6. **ניקוי דפים לא בשימוש** - הסרת HomePage, Tasks, וכו'
-
----
-
-**תאריך עדכון**: 27/03/2026  
-**גרסה**: 2.0  
-**מחבר**: AI Assistant
+- **מיילים בשרת** (`apps/server/src/utils/email.ts`) — לעדכן קישורים ל-`/platform/account` ול-`/hub/projects`. ההפניות מכסות אותם עד אז.
+- **Google OAuth** — ה-`next` לא שורד את ההפניה דרך השרת, ולכן אחרי התחברות עם Google המשתמש מגיע לדף הבית.
+- **קוד מת שאינו קשור לניתוב** — `features/Inquiries`, `tasks`, `data-history`, `tabl_data`, `example`, `FilterManagement`, `pages/FilterAdminPage`, `components/DevelopmentModal` ועוד אינם מיובאים מאף מקום. להחליט אם למחוק.

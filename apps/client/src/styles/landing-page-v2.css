@@ -1,0 +1,110 @@
+/* Base tokens for the SafeAI Hub / SafeAI Platform shells (.landing-v2, see
+   dashboard-pages.css) and the branded auth forms. The gateway and the intro
+   pages have their own styles in showcase.css. */
+
+.landing-v2 {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px 60px;
+  position: relative;
+  font-family: "Heebo", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Color tokens — kept as the existing site green for now (per request);
+     revisit once a final brand color is chosen for the whole site. */
+  --lv2-ink: #0f1d22;
+  --lv2-ink-soft: #3d4d54;
+  --lv2-muted: #66767c;
+  --lv2-line: #e4e9e7;
+  --lv2-line-soft: #eef2f0;
+  --lv2-surface: #ffffff;
+  --lv2-canvas: #f7f9f8;
+  --lv2-accent: #10a37f;
+  --lv2-accent-hover: #0d8f6f;
+  --lv2-accent-soft: rgba(16, 163, 127, 0.08);
+  --lv2-gold: #10a37f;
+  --lv2-gold-hover: #0d8f6f;
+  --lv2-gold-soft: rgba(16, 163, 127, 0.1);
+  --lv2-dark-panel: #0f1d22;
+  --lv2-dark-panel-2: #1e2f37;
+
+  /* SafeAI Hub / SafeAI Platform each keep their own identity (SCRUM-228/229)
+     wherever a page opts in via .theme-hub / .theme-platform — the gateway
+     cards, the sub-homepage sidebars and the branded login form all read
+     these same two pairs. */
+  --hub-accent: #c2703d;
+  --hub-accent-hover: #a85f32;
+  --hub-accent-soft: rgba(194, 112, 61, 0.12);
+  --platform-accent: #2f5d8a;
+  --platform-accent-hover: #274d72;
+  --platform-accent-soft: rgba(47, 93, 138, 0.12);
+}
+
+.landing-v2.theme-hub {
+  --lv2-accent: var(--hub-accent);
+  --lv2-accent-hover: var(--hub-accent-hover);
+  --lv2-accent-soft: var(--hub-accent-soft);
+}
+
+.landing-v2.theme-platform {
+  --lv2-accent: var(--platform-accent);
+  --lv2-accent-hover: var(--platform-accent-hover);
+  --lv2-accent-soft: var(--platform-accent-soft);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .landing-v2 {
+    padding: 0 16px 60px;
+  }
+}
+
+/* Dark mode */
+[data-theme="dark"] .landing-v2 {
+  --lv2-ink: #eef3f1;
+  --lv2-ink-soft: #c3cdd0;
+  --lv2-muted: #8b979b;
+  --lv2-line: #233034;
+  --lv2-line-soft: #1b2629;
+  --lv2-surface: #141c1f;
+  --lv2-canvas: #0d1315;
+  --lv2-accent: #2fd6a7;
+  --lv2-accent-hover: #24b088;
+  --lv2-accent-soft: rgba(47, 214, 167, 0.14);
+  --lv2-gold: #2fd6a7;
+  --lv2-gold-hover: #24b088;
+  --lv2-gold-soft: rgba(47, 214, 167, 0.14);
+  --lv2-dark-panel: #0e1416;
+  --hub-accent: #d98a5f;
+  --hub-accent-hover: #e2a37f;
+  --hub-accent-soft: rgba(217, 138, 95, 0.16);
+  --platform-accent: #6c9bc9;
+  --platform-accent-hover: #8bb0d6;
+  --platform-accent-soft: rgba(108, 155, 201, 0.16);
+}
+
+/* Visually hidden but still readable by screen readers. */
+.lv2-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Dark mode resets --lv2-accent on .landing-v2 above; re-apply each
+   platform's own (dark-mode) accent so Hub stays copper and Platform blue. */
+[data-theme="dark"] .landing-v2.theme-hub {
+  --lv2-accent: var(--hub-accent);
+  --lv2-accent-hover: var(--hub-accent-hover);
+  --lv2-accent-soft: var(--hub-accent-soft);
+}
+
+[data-theme="dark"] .landing-v2.theme-platform {
+  --lv2-accent: var(--platform-accent);
+  --lv2-accent-hover: var(--platform-accent-hover);
+  --lv2-accent-soft: var(--platform-accent-soft);
+}

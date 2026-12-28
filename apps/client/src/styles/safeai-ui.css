@@ -1,0 +1,975 @@
+/* SafeAI UI (Platform account/admin area) — solid version of the site design
+   language: design-system tokens only, see docs/UI_STYLE_GUIDE.md.
+
+   Every rule is scoped under .safeai-ui-page (the root of SafeAIUIPage, and
+   also set on RequestDetails and DevelopmentModal, which import this file).
+   Exception: the sub-nav rules are shared with .agent-downloads-page.
+   The shared .alert* messages live in design-system.css. */
+
+.safeai-ui-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Dashboard Sub Navigation */
+:is(.safeai-ui-page, .agent-downloads-page) .dashboard-sub-nav {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-default);
+  position: sticky;
+  top: 0; /* rendered inside PlatformLayout, which has no global top navigation */
+  z-index: 998;
+  box-shadow: var(--shadow-sm);
+}
+
+:is(.safeai-ui-page, .agent-downloads-page) .sub-nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+:is(.safeai-ui-page, .agent-downloads-page) .sub-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+  white-space: nowrap;
+  position: relative;
+}
+
+:is(.safeai-ui-page, .agent-downloads-page) .sub-nav-btn:focus-visible {
+  outline: none;
+  box-shadow: inset var(--focus-ring);
+}
+
+:is(.safeai-ui-page, .agent-downloads-page) .sub-nav-btn:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+}
+
+:is(.safeai-ui-page, .agent-downloads-page) .sub-nav-btn.active {
+  color: var(--brand-secondary);
+  border-bottom-color: var(--brand-secondary);
+  font-weight: 600;
+}
+
+:is(.safeai-ui-page, .agent-downloads-page) .sub-nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-end: 4px;
+  padding: 0;
+  background: transparent;
+  color: var(--brand-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-pill);
+}
+
+:is(.safeai-ui-page, .agent-downloads-page) .sub-nav-btn svg {
+  flex-shrink: 0;
+}
+
+.safeai-ui-page .request-new-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-end: 2px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--brand-secondary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.safeai-ui-page .delete-request-btn {
+  padding: 6px 12px;
+  background: transparent;
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+.safeai-ui-page .delete-request-btn:hover {
+  background: var(--color-danger-bg);
+}
+
+.safeai-ui-page .delete-request-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.safeai-ui-page .nav-btn {
+  padding: 10px 20px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--font-md);
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+.safeai-ui-page .nav-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.safeai-ui-page .nav-btn:hover {
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.safeai-ui-page .nav-btn.active {
+  background: var(--brand-primary);
+  color: var(--text-inverse);
+}
+
+.safeai-ui-page .safeai-content {
+  padding: 32px 24px;
+  min-height: calc(100vh - 200px);
+}
+
+/* Auth Section */
+.safeai-ui-page .auth-container {
+  max-width: 500px;
+  margin: 40px auto;
+}
+
+.safeai-ui-page .auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.safeai-ui-page .auth-tab {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: var(--font-md);
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+.safeai-ui-page .auth-tab:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.safeai-ui-page .auth-tab.active {
+  background: var(--brand-primary);
+  color: var(--text-inverse);
+  border-color: var(--brand-primary);
+}
+
+.safeai-ui-page .auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.safeai-ui-page .role-selector {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.safeai-ui-page .role-option {
+  flex: 1;
+  padding: 16px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  cursor: pointer;
+  transition: box-shadow 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+
+.safeai-ui-page .role-option:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.safeai-ui-page .role-option.selected {
+  background: var(--brand-primary-soft);
+  box-shadow: inset 0 0 0 2px var(--brand-primary);
+}
+
+.safeai-ui-page .role-option h3 {
+  margin: 0 0 8px 0;
+  font-size: var(--font-lg);
+  color: var(--text-primary);
+}
+
+.safeai-ui-page .role-option p {
+  margin: 0;
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+}
+
+/* Management Sections */
+.safeai-ui-page .management-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.safeai-ui-page .management-header h2 {
+  margin: 0;
+  font-size: 22px;
+  color: var(--text-primary);
+}
+
+.safeai-ui-page .search-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.safeai-ui-page .search-bar input {
+  flex: 1;
+}
+
+/* Profile/User Cards */
+.safeai-ui-page .items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.safeai-ui-page .item-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 16px;
+  transition: box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+}
+
+.safeai-ui-page .item-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.safeai-ui-page .item-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 12px;
+}
+
+.safeai-ui-page .item-card-title {
+  font-size: var(--font-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.safeai-ui-page .item-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.safeai-ui-page .item-card-body {
+  margin-bottom: 12px;
+}
+
+.safeai-ui-page .item-detail {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: var(--font-sm);
+  border-bottom: 1px solid var(--border-muted);
+}
+
+.safeai-ui-page .item-detail:last-child {
+  border-bottom: none;
+}
+
+.safeai-ui-page .item-detail-label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.safeai-ui-page .item-detail-value {
+  color: var(--text-primary);
+}
+
+/* Modal */
+.safeai-ui-page .modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 1000;
+}
+
+.safeai-ui-page .modal {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 24px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.safeai-ui-page .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.safeai-ui-page .modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.safeai-ui-page .modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+
+.safeai-ui-page .modal-close:hover {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+}
+
+.safeai-ui-page .modal-close:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.safeai-ui-page .modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-default);
+}
+
+/* שורת קישורים מהירים בראש דף הבית של המשתמש */
+.safeai-ui-page .quick-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 24px;
+}
+
+/* Dashboard */
+.safeai-ui-page .dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.safeai-ui-page .stat-card {
+  flex-direction: column;
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 20px;
+}
+
+.safeai-ui-page .stat-card h3 {
+  margin: 0 0 8px 0;
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.safeai-ui-page .stat-value {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.safeai-ui-page .stat-change {
+  font-size: var(--font-sm);
+  margin-top: 8px;
+}
+
+.safeai-ui-page .stat-change.positive {
+  color: var(--color-success);
+}
+
+.safeai-ui-page .stat-change.negative {
+  color: var(--color-danger);
+}
+
+/* Loading & Empty States */
+.safeai-ui-page .loading-state,
+.safeai-ui-page .empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.safeai-ui-page .loading-state {
+  font-size: var(--font-lg);
+}
+
+.safeai-ui-page .empty-state p {
+  margin: 0 0 16px 0;
+  font-size: var(--font-md);
+}
+
+/* Badge */
+.safeai-ui-page .badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.safeai-ui-page .badge-success {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.safeai-ui-page .badge-warning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.safeai-ui-page .badge-danger {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.safeai-ui-page .badge-info {
+  background: var(--color-info-bg);
+  color: var(--color-info);
+}
+
+/* פס הסינון/חיפוש מעל טבלת הפניות של האדמין */
+.safeai-ui-page .requests-filters-card {
+  padding: 16px;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  margin-top: 16px;
+}
+
+.safeai-ui-page .requests-filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.safeai-ui-page .requests-filters-row select,
+.safeai-ui-page .requests-filters-row input[type="date"] {
+  padding: 8px 10px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.safeai-ui-page .requests-filters-search {
+  flex: 1 1 220px;
+  min-width: 180px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.safeai-ui-page .requests-filters-buttons {
+  display: flex;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+/* עיצוב המיכל של הטבלה */
+.safeai-ui-page .requests-table-container {
+  padding: 24px;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  margin-top: 20px;
+}
+
+/* הגדרת הטבלה */
+.safeai-ui-page .requests-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+/* עיצוב כותרות הטבלה */
+.safeai-ui-page .requests-table th {
+  text-align: start;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-default);
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+  font-weight: 600;
+}
+
+/* עיצוב שורות המידע */
+.safeai-ui-page .requests-table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-muted);
+  color: var(--text-secondary);
+}
+
+/* אפקט ריחוף (Hover) לשורות */
+.safeai-ui-page .requests-table tbody tr {
+  transition: background-color 0.2s var(--ease-out);
+}
+
+.safeai-ui-page .requests-table tbody tr:hover {
+  background-color: var(--bg-elevated);
+}
+
+/* עיצוב תגית לסוג הפנייה */
+.safeai-ui-page .request-type-badge {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-info-bg);
+  color: var(--color-info);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.safeai-ui-page .request-new-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-end: 8px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-secondary);
+  color: var(--text-inverse);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.safeai-ui-page .request-new-icon {
+  margin-inline-end: 0;
+  padding: 6px 10px;
+  min-width: 100px;
+  white-space: nowrap;
+  font-size: 0.78rem;
+}
+
+.safeai-ui-page .delete-request-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--gray-600);
+  cursor: pointer;
+  transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+.safeai-ui-page .delete-request-btn:hover {
+  color: var(--color-danger);
+  background: var(--color-danger-bg);
+  transform: translateY(-1px);
+}
+
+.safeai-ui-page .delete-request-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.safeai-ui-page .delete-request-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.safeai-ui-page .delete-request-btn svg {
+  display: block;
+}
+
+/* Request Details Page */
+.request-details-container {
+  max-width: 980px;
+  margin: 28px auto;
+  padding: 16px;
+}
+
+.safeai-ui-page .request-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.safeai-ui-page .request-card h3 {
+  margin: 0 0 8px 0;
+  color: var(--text-primary);
+  font-size: 1.3rem;
+}
+
+.safeai-ui-page .request-card p {
+  margin: 8px 0;
+  color: var(--text-secondary);
+}
+
+.safeai-ui-page .back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 8px 14px;
+  background: transparent;
+  color: var(--brand-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+.safeai-ui-page .back-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.safeai-ui-page .back-btn:hover {
+  background: var(--brand-secondary-soft);
+  border-color: var(--brand-secondary);
+  transform: translateX(2px);
+}
+
+/* The icon is a left-pointing chevron: flip it so "back" points right in
+   RTL, and leave it as is (pointing left) in LTR. */
+.safeai-ui-page .back-btn svg {
+  transform: scaleX(-1);
+}
+
+[dir="ltr"] .safeai-ui-page .back-btn svg {
+  transform: none;
+}
+
+[dir="ltr"] .safeai-ui-page .back-btn:hover {
+  transform: translateX(-2px);
+}
+
+.safeai-ui-page .close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: var(--brand-secondary);
+  color: var(--text-inverse);
+  border-radius: var(--radius-sm);
+  border: none;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+.safeai-ui-page .close-btn:hover {
+  background: var(--brand-secondary-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.safeai-ui-page .close-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.safeai-ui-page .close-btn:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+.safeai-ui-page .close-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.safeai-ui-page .close-btn-disabled {
+  background: var(--gray-100);
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.safeai-ui-page .request-attachment-list {
+  margin: 12px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.safeai-ui-page .request-attachment img,
+.safeai-ui-page .request-attachment video {
+  max-width: 100%;
+  max-height: 340px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-muted);
+}
+
+.safeai-ui-page .replies-list { margin-top: 18px; display:flex; flex-direction:column; gap:12px; }
+.safeai-ui-page .reply-bubble {
+  max-width: 78%;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  box-shadow: var(--shadow-sm);
+}
+.safeai-ui-page .reply-bubble.user { background: var(--brand-secondary-soft); align-self: flex-end; color: var(--text-primary); }
+.safeai-ui-page .reply-bubble.admin { background: var(--bg-elevated); align-self: flex-start; color: var(--text-primary); }
+
+.safeai-ui-page .reply-section { margin-top: 14px; display:flex; gap:10px; align-items:flex-start; }
+.safeai-ui-page .reply-section textarea {
+  flex:1;
+  min-height:80px;
+  border-radius: var(--radius-sm);
+  border:1px solid var(--border-default);
+  padding:10px;
+  resize:vertical;
+}
+.safeai-ui-page .reply-section button {
+  padding:10px 14px;
+  border-radius: var(--radius-sm);
+  background:var(--brand-secondary);
+  color:var(--text-inverse);
+  border:none;
+  font-family: inherit;
+  font-weight:600;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out);
+}
+.safeai-ui-page .reply-section button:hover { background: var(--brand-secondary-hover); }
+.safeai-ui-page .reply-section button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+@media (max-width: 720px) {
+  .request-details-container { padding: 12px; }
+  .safeai-ui-page .reply-bubble { max-width: 100%; }
+}
+
+/* Close-request confirmation modal */
+.safeai-ui-page .confirm-modal {
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  padding: 28px 24px 24px;
+}
+
+.safeai-ui-page .confirm-modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.safeai-ui-page .confirm-modal-title {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.safeai-ui-page .confirm-modal-text {
+  margin: 0;
+  color: var(--gray-600);
+  line-height: 1.5;
+}
+
+.safeai-ui-page .confirm-modal-footer {
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.safeai-ui-page .confirm-modal-footer .btn {
+  min-width: 110px;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.safeai-ui-page, .agent-downloads-page) .sub-nav-btn,
+  .safeai-ui-page .nav-btn,
+  .safeai-ui-page .auth-tab,
+  .safeai-ui-page .role-option,
+  .safeai-ui-page .item-card,
+  .safeai-ui-page .delete-request-btn,
+  .safeai-ui-page .back-btn,
+  .safeai-ui-page .close-btn,
+  .safeai-ui-page .modal-close,
+  .safeai-ui-page .requests-table tbody tr {
+    transition: none;
+  }
+
+  .safeai-ui-page .item-card:hover,
+  .safeai-ui-page .delete-request-btn:hover,
+  .safeai-ui-page .back-btn:hover,
+  .safeai-ui-page .close-btn:hover {
+    transform: none;
+  }
+}
+
+/* ============================================================
+ * ניטור בקשות AI (RequestLogsList) — אדמין
+ * ============================================================ */
+
+.safeai-ui-page .request-logs-page .request-logs-lookup {
+  margin-top: 12px;
+}
+
+.safeai-ui-page .request-logs-table-wrap {
+  overflow-x: auto;
+  margin-top: 16px;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.safeai-ui-page .request-logs-page .requests-table {
+  margin-top: 0;
+}
+
+.safeai-ui-page .request-log-row {
+  cursor: pointer;
+}
+
+.safeai-ui-page .request-log-row:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.safeai-ui-page .request-log-details-row,
+.safeai-ui-page .request-log-details-row:hover {
+  background-color: var(--bg-elevated);
+}
+
+.safeai-ui-page .request-log-details {
+  display: grid;
+  gap: 16px;
+}
+
+.safeai-ui-page .request-log-details h4 {
+  margin: 0 0 6px;
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.safeai-ui-page .request-log-details p {
+  margin: 0;
+}
+
+.safeai-ui-page .request-log-meta {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 0;
+  font-size: var(--font-sm);
+}
+
+.safeai-ui-page .request-log-meta dt {
+  color: var(--text-muted);
+}
+
+.safeai-ui-page .request-log-meta dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.safeai-ui-page .request-log-text {
+  margin: 0;
+  max-height: 320px;
+  overflow: auto;
+  padding: 12px;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: var(--font-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text-secondary);
+}
+
+.safeai-ui-page .request-log-error {
+  color: var(--color-danger);
+  overflow-wrap: anywhere;
+}
+
+.safeai-ui-page .request-log-muted {
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+}
+
+.safeai-ui-page .request-logs-more {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+
+.safeai-ui-page .request-logs-page .request-log-nowrap {
+  white-space: nowrap;
+}
+
+.safeai-ui-page .request-logs-page .request-log-judge {
+  /* bdi הוא dir=ltr, לכן "start" שלו הוא שמאל גם בעברית — רווח משני הצדדים */
+  margin-inline: 6px;
+}

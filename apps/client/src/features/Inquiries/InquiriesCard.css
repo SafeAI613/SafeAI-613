@@ -1,0 +1,96 @@
+/* Inquiries card and list — design-system tokens only (docs/UI_STYLE_GUIDE.md). */
+
+.inquiries-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  margin-bottom: 14px;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+  box-shadow: var(--shadow-card);
+}
+
+.inquiries-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.inquiries-card .inquiries-card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.inquiries-card .inquiries-card-title {
+  font-size: var(--font-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 6px 0;
+}
+
+.inquiries-card .inquiries-card-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+}
+
+.inquiries-card .inquiries-card-sep { color: var(--text-muted); opacity: 0.6 }
+
+.inquiries-card .inquiries-card-time { color: var(--text-muted); font-size: var(--font-sm) }
+
+.inquiries-card .inquiries-status {
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.inquiries-card .inquiries-status.open {
+  background: var(--color-info-bg);
+  color: var(--color-info);
+}
+
+.inquiries-card .inquiries-status.closed {
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+}
+
+
+.inquiries-card .inquiries-card-body {
+  margin-bottom: 12px;
+}
+
+.inquiries-card .inquiries-card-message {
+  font-size: var(--font-md);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+  word-break: break-word;
+}
+
+.inquiries-card .inquiries-card-footer {
+  display: flex;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-muted);
+}
+
+/* Use global .btn/.btn-primary/.btn-secondary/.btn-danger from design-system.css
+   Add small local adjustments scoped to the inquiries card */
+.inquiries-card .btn { gap: 8px; padding: 8px 12px }
+.inquiries-card .btn svg { height: 16px; width: 16px }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .inquiries-card {
+    transition: none;
+  }
+
+  .inquiries-card:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,70 @@
+import React, { useState, type ChangeEvent } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate, useParams } from 'react-router-dom';
+import { updateTask, type Task } from './tasksSlice';
+import { useAlert } from '../../context/alertStore';
+
+interface RootState {
+    tasks: {
+        todos: Task[];
+    };
+}
+
+const UpdateTask: React.FC = () => {
+    const { id } = useParams<{ id: string }>();
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+    const { showAlert } = useAlert();
+    const numericId = Number(id);
+
+    const task = useSelector((state: RootState) =>
+        state.tasks.todos.find(t => t.id === numericId)
+    );
+
+   const [title, setTitle] = useState(task?.title || '');
+const [desc, setDesc] = useState(task?.desc || '');
+const [date, setDate] = useState(task?.date || '');
+const [img, setImg] = useState(task?.img || null);
+const [isCompleted, setIsCompleted] = useState(task?.isCompleted || false);
+
+    const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onloadend = () => setImg(reader.result);
+            reader.readAsDataURL(file);
+        }
+    };
+
+    if (!task) return <h2>Task not found</h2>;
+
+    const submit = () => {
+        if (!title || !desc || !date) {
+            showAlert('Please fill all required fields', { type: 'error' });
+            return;
+        }
+        dispatch(updateTask({ id: numericId, title, desc, date, img, isCompleted }));
+        showAlert('Task updated successfully', { type: 'success' });
+        navigate("/tasks");
+    };
+
+    return (
+        <div>
+            <h2>Update Task</h2>
+            <form>
+                <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} />
+                <input type="text" value={desc} onChange={(e) => setDesc(e.target.value)} />
+                <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+                <input type="file" accept="image/*" onChange={handleImageChange} />
+                {img && typeof img === 'string' && <img src={img} alt="task" style={{ width: "100px" }} />}
+                <label>
+                    Completed:
+                    <input type="checkbox" checked={isCompleted} onChange={(e) => setIsCompleted(e.target.checked)} />
+                </label>
+                <button type="button" onClick={submit}>Update Task</button>
+            </form>
+        </div>
+    );
+};
+
+export default UpdateTask;
