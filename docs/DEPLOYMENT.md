@@ -150,7 +150,7 @@ server {
        "Action": "sts:AssumeRoleWithWebIdentity",
        "Condition": {
          "StringEquals": { "token.actions.githubusercontent.com:aud": "sts.amazonaws.com" },
-         "StringLike": { "token.actions.githubusercontent.com:sub": "repo:SafeAI613/SafeAI-613:*" }
+         "StringLike": { "token.actions.githubusercontent.com:sub": "repo:SafeAI613/SafeAI-613:environment:production" }
        }
      }]
    }
@@ -161,11 +161,15 @@ server {
      "Version": "2012-10-17",
      "Statement": [{
        "Effect": "Allow",
-       "Action": ["ssm:SendCommand", "ssm:GetCommandInvocation"],
+       "Action": "ssm:SendCommand",
        "Resource": [
          "arn:aws:ec2:<REGION>:<ACCOUNT_ID>:instance/<INSTANCE_ID>",
          "arn:aws:ssm:<REGION>::document/AWS-RunShellScript"
        ]
+     }, {
+       "Effect": "Allow",
+       "Action": "ssm:GetCommandInvocation",
+       "Resource": "*"
      }]
    }
    ```
@@ -242,3 +246,21 @@ location /console/ { rewrite ^/console/(.*)$ /$1 permanent; }
 ```
 
 `sudo nginx -t && sudo systemctl reload nginx`.
+
+## 13. Postgres מקומי עבור LiteLLM (במקום Neon)
+
+סעיף זה גובר על מה שכתוב למעלה על Neon, בשרת שבו הוא הופעל. ב-`.env` שבשורש ה-checkout:
+
+```
+COMPOSE_PROFILES=local-db
+POSTGRES_USER=llm_user
+POSTGRES_PASSWORD=<openssl rand -hex 24>
+POSTGRES_DB=litellm_db
+DATABASE_URL=postgresql://llm_user:<אותה סיסמה>@postgres:5432/litellm_db
+```
+
+- נדרש Docker Compose בגרסה 2.20.2 ומעלה (`docker compose version`), בכל שרת, גם כזה שאינו משתמש ב-Postgres מקומי.
+- המסד מתחיל ריק: מפתחות LiteLLM של משתמשים קיימים לא יוכרו.
+- הסיסמה נקבעת ביצירה הראשונה של ה-volume. שינוי ב-`.env` לאחר מכן אינו משנה אותה.
+- גיבוי: `docker compose -f docker-compose.prod.yml exec -T postgres pg_dump -U llm_user litellm_db | gzip > litellm-$(date +%F).sql.gz`
+- לפני ביטול Neon: לוודא ששום שרת אינו מצביע אליו.
